@@ -86,3 +86,9 @@ test('CSV validation rejects unknown suppliers, invalid calendar dates, repeated
  assert.throws(()=>parseCSV(toCSV([{...r,quantity:''}]),suppliers));
  assert.throws(()=>parseCSV('incorrect,headers\nA,B',suppliers));
 });
+
+test('all independent sourcing exclusion reasons are preserved',()=>{
+ const p=planAllocation(items[0],suppliers,{outage:'SUP-001',deadline:5});
+ const row=p.allocation.find(a=>a.supplier==='SUP-001');
+ assert.match(row.reason,/Due diligence expired/);assert.match(row.reason,/Unavailable in scenario/);assert.match(row.reason,/Exceeds delivery deadline/);assert.equal(row.units,0);
+});
