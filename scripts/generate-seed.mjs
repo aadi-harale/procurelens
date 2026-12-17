@@ -1,0 +1,6 @@
+import {writeFileSync} from 'node:fs';
+import {suppliers,demoLedger,items} from '../backend/data.js';
+const v=x=>typeof x==='boolean'?String(x):typeof x==='number'?String(x):x==null?'null':"'"+String(x).replaceAll("'","''")+"'";
+function insert(name,cols,rows){return 'insert into public.'+name+' ('+cols.join(',')+') values\n'+rows.map(r=>'('+r.map(v).join(',')+')').join(',\n')+';\n'}
+writeFileSync('db/seed.sql',insert('supplier_master',['id','name','region','category','approved','docs','critical'],suppliers.map(s=>[s.id,s.name,s.region,s.category,s.approved,s.docs,s.critical]))+insert('demo_transactions',['id','invoice','po','date','supplier','category','department','item','quantity','unit_price','contract_price','delay','rejected','has_po'],demoLedger.map(r=>[r.id,r.invoice,r.po,r.date,r.supplier,r.category,r.department,r.item,r.quantity,r.unitPrice,r.contractPrice,r.delay,r.rejected,r.hasPO]))+insert('sourcing_items',['id','name','category','demand','stock','primary_supplier'],items.map(i=>[i.id,i.name,i.category,i.demand,i.stock,i.primary]))+insert('sourcing_offers',['item_id','supplier','price','capacity','lead'],items.flatMap(i=>i.offers.map(o=>[i.id,o.supplier,o.price,o.capacity,o.lead]))));
+console.log('Created db/seed.sql for an empty schema. Do not re-run on a populated database.');

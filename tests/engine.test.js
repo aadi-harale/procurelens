@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { suppliers,items,demoLedger,makeLedger } from '../src/data.js';
-import { sum,amount,inspect,summarize,riskProfiles,planAllocation,toCSV,parseCSV } from '../src/engine.js';
+import { suppliers,items,demoLedger,makeLedger } from '../backend/data.js';
+import { sum,amount,inspect,summarize,riskProfiles,planAllocation,toCSV,parseCSV } from '../backend/engine.js';
 
 test('dataset deterministic, 580 unique ledger row IDs',()=>{
  assert.deepEqual(makeLedger(),demoLedger);

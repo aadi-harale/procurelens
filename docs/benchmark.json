@@ -1,0 +1,13 @@
+{
+  "cases": 200,
+  "scenarios": 700,
+  "nonInterruptedCovered": 148,
+  "fixedCovered": 184,
+  "recoveryCovered": 213,
+  "strictlyImprovedScenarios": 211,
+  "evidenceCanFullyRepairCases": 9,
+  "correlatedCases": 100,
+  "conservationViolations": 0,
+  "totalFixedGap": 43683,
+  "totalRecoveredGap": 28285
+}
